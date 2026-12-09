@@ -40,17 +40,19 @@ adb exec-out screencap -p > "$OUT/e2e_01_main_running.png"
 adb shell am start -n $PKG/.DemoActivity
 sleep 45
 python3 ci/tap_text.py "Wait" 1 || true
-adb shell screenrecord --time-limit 90 /sdcard/demo.mp4 &
+adb shell screenrecord --time-limit 150 /sdcard/demo.mp4 &
 REC=$!
 sleep 4
 adb exec-out screencap -p > "$OUT/e2e_02_video_top.png"
 sleep 12
 adb exec-out screencap -p > "$OUT/e2e_03_video_later.png"
-for i in 1 2 3 4; do
+for i in 1 2 3 4; do  # scroll, then two shots 10 s apart at the same place (flicker check)
   adb shell input swipe 540 1800 540 700 700
   sleep 15
   python3 ci/tap_text.py "Wait" 1 > /dev/null 2>&1 || true
-  adb exec-out screencap -p > "$OUT/e2e_0$((i+3))_scroll_$i.png"
+  adb exec-out screencap -p > "$OUT/e2e_scroll_${i}_a.png"
+  sleep 10
+  adb exec-out screencap -p > "$OUT/e2e_scroll_${i}_b.png"
 done
 wait $REC
 adb pull /sdcard/demo.mp4 "$OUT/e2e_demo.mp4"

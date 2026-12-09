@@ -318,7 +318,8 @@ class SatrEngine(private val ctx: Context) : Closeable {
         for (r in tiles) {
             val whole = r.left == 0 && r.top == 0 && r.width() == src.width && r.height() == src.height
             val sub = if (whole) src else Bitmap.createBitmap(src, r.left, r.top, r.width(), r.height())
-            if (wantBodies) persons.addAll(shift(runYolo(sub, intArrayOf(PERSON), p.conf), r))
+            // low threshold: weak detections are kept only to confirm already-hidden people (see FrameProcessor)
+            if (wantBodies) persons.addAll(shift(runYolo(sub, intArrayOf(PERSON), min(p.conf, 0.15f)), r))
             if (wantGender) faces.addAll(shift(runFaces(sub, 0.55f), r))
             if (nudeLabels.isNotEmpty()) nude.addAll(shift(runNude(sub, nudeLabels, p.nudeThr), r))
             if (!whole) sub.recycle()
@@ -326,7 +327,7 @@ class SatrEngine(private val ctx: Context) : Closeable {
         // Whole-frame body pass: a person taller than a tile is cut in two by the tiles; the part
         // without the face would stay visible. One extra low-res pass sees the full body.
         val bodies = if (wantBodies && tiles.size > 1)
-            shift(runYolo(src, intArrayOf(PERSON), p.conf), android.graphics.Rect(0, 0, src.width, src.height))
+            shift(runYolo(src, intArrayOf(PERSON), min(p.conf, 0.15f)), android.graphics.Rect(0, 0, src.width, src.height))
                 .filter { it.box.height() > src.width * 0.5f }   // only people big enough to span tiles
         else emptyList()
         return Detections(mergeTiles(persons, 0.5f), bodies, mergeTiles(faces, 0.4f), mergeTiles(nude, 0.45f))

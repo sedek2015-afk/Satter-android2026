@@ -33,6 +33,7 @@ class FrameProcessor(private val engine: SatrEngine) {
     private class Track(
         var box: RectF, var mask: FloatArray?, var lb: Letterbox?, var ellipse: RectF?,
         var lastSeen: Long, val kind: Kind, var tile: Rect? = null,
+        var ring: IntArray? = null,   // fine-grid cells just around the box, as seen when last confirmed
     )
 
     private val tracks = ArrayList<Track>()
@@ -41,7 +42,10 @@ class FrameProcessor(private val engine: SatrEngine) {
     private val dstIn = Paint(Paint.FILTER_BITMAP_FLAG).apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN) }
     private val white = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE }
 
-    fun reset() { tracks.clear(); lastSig = null }
+    private var lastProc = 0L
+    private var interval = 0L
+
+    fun reset() { tracks.clear(); lastSig = null; lastProc = 0L; interval = 0L }
 
     /** Single still image (no tracking). */
     fun processStill(frame: Bitmap, s: Prefs.Settings): Result {
@@ -52,14 +56,16 @@ class FrameProcessor(private val engine: SatrEngine) {
         val t0 = System.currentTimeMillis()
         val det = engine.detect(frame, s)
         val p = s.params()
+        // detections below the normal confidence are "weak": they can only confirm an already-hidden person
+        // (a person under our own blur is still a silhouette, but scores low) — they never create a new target
+        fun weak(o: Obj) = o.score < p.conf
+        interval = if (lastProc > 0) now - lastProc else 0L; lastProc = now
+        val g = grid(frame)
         fun isTarget(pF: Float) =
             (s.women && (pF >= p.femaleThr || (1 - pF) < p.confirmOther)) ||
             (s.men && ((1 - pF) >= p.maleThr || pF < p.confirmOther))
 
-        // --- scene change on the visible (not hidden) part of the screen
-        val sig = signature(frame, tracks.map { it.box })
-        val sceneChanged = lastSig?.let { diff(it, sig) > 22f } ?: false
-        lastSig = sig
+        lastSig = signature(frame, tracks.map { it.box })
 
         val fresh = ArrayList<Track>()
         val matchedOld = HashSet<Track>()
@@ -70,7 +76,7 @@ class FrameProcessor(private val engine: SatrEngine) {
         val faceOwner = HashMap<Obj, Obj>()
         for (f in det.faces) {
             val fx = f.box.centerX(); val fy = f.box.centerY()
-            val owner = det.persons.filter { fx in it.box.left..it.box.right && fy >= it.box.top && fy <= it.box.top + it.box.height() * 0.5f }
+            val owner = det.persons.filter { !weak(it) && fx in it.box.left..it.box.right && fy >= it.box.top && fy <= it.box.top + it.box.height() * 0.5f }
                 .minByOrNull { it.box.width() * it.box.height() }
             if (owner != null) faceOwner[f] = owner
         }
@@ -82,6 +88,7 @@ class FrameProcessor(private val engine: SatrEngine) {
             if (old != null) { olds[person] = old; matchedOld.add(old) }
             decided[person] = when {
                 old != null -> true                                     // sticky: was a target, still a person here
+                weak(person) -> false
                 fs.isEmpty() -> p.unknownBlur
                 else -> isTarget(fs.sumOf { (it.pFemale * it.score).toDouble() }.toFloat() / fs.sumOf { it.score.toDouble() }.toFloat())
             }
@@ -96,6 +103,7 @@ class FrameProcessor(private val engine: SatrEngine) {
         for (b in det.bodies) {
             val old = if (sticky) matchOld(b.box, Kind.BODY) else null
             val hasTargetPart = det.persons.any { decided[it] == true && containment(it.box, b.box) > 0.6f }
+            if (weak(b) && old == null) continue
             if (!hasTargetPart && old == null) continue
             if (old != null) matchedOld.add(old)
             for (pr in faceless) if (containment(pr.box, b.box) > 0.6f) decided[pr] = true
@@ -124,12 +132,22 @@ class FrameProcessor(private val engine: SatrEngine) {
             fresh.add(Track(n.box, null, null, RectF(n.box.left - pad, n.box.top - pad, n.box.right + pad, n.box.bottom + pad), now, Kind.NUDE))
         }
 
-        // --- keep un-matched old tracks for a short time unless the scene changed
-        if (sticky && !sceneChanged) {
-            val ttl = if (s.style == "solid") 1500L else 800L
-            for (t in tracks) if (t !in matchedOld && now - t.lastSeen < ttl &&
-                fresh.none { it.kind == t.kind && iou(it.box, t.box) > 0.3f }) fresh.add(t)
+        // --- un-matched old tracks: our own blur can hide the person from the detector, so keep the region
+        //     while its surroundings are unchanged (no scroll / new screen / new shot), even if a video plays
+        //     elsewhere on the screen. Without a usable ring, fall back to a hold that scales with device speed.
+        if (sticky) {
+            val hidden = (tracks + fresh).map { it.box }
+            val hold = max(if (s.style == "solid") 1500L else 800L, interval * 5 / 2)
+            for (t in tracks) {
+                if (t in matchedOld || fresh.any { it.kind == t.kind && iou(it.box, t.box) > 0.3f }) continue
+                val rd = ringDiff(t, g, frame.width, frame.height, hidden)
+                val keep = if (rd != null) rd < 10f else now - t.lastSeen < hold
+                if (keep) fresh.add(t)
+            }
         }
+        // new / re-confirmed tracks remember how their surroundings look now
+        val hiddenNow = fresh.map { it.box }
+        for (t in fresh) if (t.lastSeen == now) t.ring = ringSnapshot(t.box, g, frame.width, frame.height, hiddenNow)
         tracks.clear(); tracks.addAll(fresh)
 
         val overlay = if (tracks.isEmpty()) null else render(frame, s)
@@ -202,6 +220,42 @@ class FrameProcessor(private val engine: SatrEngine) {
     }
 
     // ------------------------------------------------------------------ utils
+    // ------------------------------------------------------------------ surroundings ("ring") check
+    private val GW = 36   // fine grid: 36 columns (20 px cells on a 720 px wide capture)
+
+    private fun grid(frame: Bitmap): IntArray {
+        val gh = max(1, (GW.toFloat() * frame.height / frame.width).roundToInt())
+        val small = Bitmap.createScaledBitmap(frame, GW, gh, true)
+        val px = IntArray(GW * gh); small.getPixels(px, 0, GW, 0, 0, GW, gh); small.recycle()
+        return IntArray(px.size) { val c = px[it]; (((c shr 16) and 0xFF) * 77 + ((c shr 8) and 0xFF) * 150 + (c and 0xFF) * 29) shr 8 }
+    }
+
+    /** Grid cells in a band around [box] (not inside it, nor inside any other hidden region): -1 = not part of the ring. */
+    private fun ringSnapshot(box: RectF, g: IntArray, W: Int, H: Int, hidden: List<RectF>): IntArray {
+        val gh = g.size / GW; val cw = W.toFloat() / GW; val ch = H.toFloat() / gh
+        val pad = max(2.5f * cw, 0.2f * max(box.width(), box.height()))
+        val outer = RectF(box.left - pad, box.top - pad, box.right + pad, box.bottom + pad)
+        return IntArray(g.size) { i ->
+            val x = (i % GW + 0.5f) * cw; val y = (i / GW + 0.5f) * ch
+            if (outer.contains(x, y) && hidden.none { it.contains(x, y) }) g[i] else -1
+        }
+    }
+
+    /** Mean change of the ring since the track was last confirmed; null if too few ring cells are visible. */
+    private fun ringDiff(t: Track, g: IntArray, W: Int, H: Int, hidden: List<RectF>): Float? {
+        val snap = t.ring ?: return null
+        if (snap.size != g.size) return null                       // rotation / size change
+        val gh = g.size / GW; val cw = W.toFloat() / GW; val ch = H.toFloat() / gh
+        var sum = 0L; var n = 0
+        for (i in snap.indices) {
+            if (snap[i] < 0) continue
+            val x = (i % GW + 0.5f) * cw; val y = (i / GW + 0.5f) * ch
+            if (hidden.any { it.contains(x, y) }) continue
+            sum += abs(snap[i] - g[i]); n++
+        }
+        return if (n < 8) null else sum.toFloat() / n
+    }
+
     /** Fraction of box a that lies inside box b. */
     private fun containment(a: RectF, b: RectF): Float {
         val x1 = max(a.left, b.left); val y1 = max(a.top, b.top)

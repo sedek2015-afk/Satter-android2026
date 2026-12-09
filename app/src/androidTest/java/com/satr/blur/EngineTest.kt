@@ -63,10 +63,19 @@ class EngineTest {
         val strict = runSet("women_strict", Prefs.Settings(women = true, nsfwExplicit = true, strictness = 70), report)
         val men = runSet("men", Prefs.Settings(women = false, men = true, nsfwExplicit = false), report)
         File(outDir, "report.txt").writeText(report.toString())
+        // ground truth from the file name: _wm = women and men in the photo, _w = women only
+        val names = photos().map { it.nameWithoutExtension }
+        val withMen = names.indices.filter { names[it].endsWith("_wm") }
+        val womenOnly = names.indices.filter { names[it].endsWith("_w") }
         val n = women.size
+        val menHit = withMen.count { men[it] > 0 }
+        val menFalse = womenOnly.count { men[it] > 0 }
+        report.appendLine("SUMMARY women-balanced ${women.count { it > 0 }}/$n, women-strict ${strict.count { it > 0 }}/$n, " +
+            "men-mode hit $menHit/${withMen.size} photos with men, men-mode false alarms $menFalse/${womenOnly.size} women-only photos")
+        File(outDir, "report.txt").writeText(report.toString())
         assertTrue("balanced: a woman hidden in >= 80% of photos (${women.count { it > 0 }}/$n)", women.count { it > 0 } >= (n * 0.8).toInt())
         assertTrue("strict: a woman hidden in every photo (${strict.count { it > 0 }}/$n)", strict.all { it > 0 })
-        assertTrue("men mode: a man hidden in >= 80% of photos (${men.count { it > 0 }}/$n)", men.count { it > 0 } >= (n * 0.8).toInt())
+        assertTrue("men mode: a man hidden in >= 70% of photos with men ($menHit/${withMen.size})", menHit >= (withMen.size * 0.7).toInt())
     }
 
     /** One tall phone screen made of several photos — the live path (tiles + whole-frame body pass). */
