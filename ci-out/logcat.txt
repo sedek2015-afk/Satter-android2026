@@ -1,0 +1,194 @@
+--------- beginning of main
+12-09 14:41:30.231  1418  2895 W libc    : Access denied finding property "ro.hardware.chipname"
+12-09 14:41:32.390  3109  3139 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-09 14:41:32.391  3109  3139 W libc    : Access denied finding property "service.adb.tls.port"
+12-09 14:41:33.415  3109  3128 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-09 14:41:33.415  3109  3128 W libc    : Access denied finding property "service.adb.tls.port"
+12-09 14:41:34.676  3913  4039 I Satr    : loaded builtin:yolo11n-seg in 754 ms
+12-09 14:41:35.779  3913  4039 I Satr    : loaded builtin:det_500m in 42 ms
+12-09 14:41:35.974  3913  4039 I Satr    : loaded builtin:genderage in 13 ms
+12-09 14:41:36.097  3109  3130 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-09 14:41:36.097  3109  3130 W libc    : Access denied finding property "service.adb.tls.port"
+12-09 14:41:36.151  3913  4039 I Satr    : loaded builtin:nudenet320n in 114 ms
+12-09 14:41:37.586  3109  3130 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-09 14:41:37.587  3109  3130 W libc    : Access denied finding property "service.adb.tls.port"
+12-09 14:41:38.254  3109  3130 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-09 14:41:38.254  3109  3130 W libc    : Access denied finding property "service.adb.tls.port"
+12-09 14:41:38.451  3913  4039 I Satr    : loaded builtin:yolo11n-seg in 102 ms
+12-09 14:41:38.731  3913  4039 I Satr    : loaded builtin:det_500m in 19 ms
+12-09 14:41:38.848  3913  4039 I Satr    : loaded builtin:genderage in 10 ms
+12-09 14:41:38.955  3913  4039 I Satr    : loaded builtin:nudenet320n in 80 ms
+12-09 14:41:39.627  3913  4039 I Satr    : women 01_couple_embracing_wm.jpg hidden=2 ms=1294
+12-09 14:41:40.859  3913  4039 I Satr    : women 02_camper_van_wm.jpg hidden=1 ms=1213
+12-09 14:41:42.344  3913  4039 I Satr    : women 03_classic_car_wm.jpg hidden=2 ms=1456
+12-09 14:41:42.712  3109  3594 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-09 14:41:42.712  3109  3594 W libc    : Access denied finding property "service.adb.tls.port"
+12-09 14:41:43.784  3109  4175 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-09 14:41:43.784  3109  4175 W libc    : Access denied finding property "service.adb.tls.port"
+12-09 14:41:44.058  3913  4039 I Satr    : women 04_embrace_wm.jpg hidden=3 ms=1661
+12-09 14:41:45.687  3913  4039 I Satr    : women 05_selfie_bed_wm.jpg hidden=3 ms=1604
+12-09 14:41:47.111  3913  4039 I Satr    : women 06_senior_laptop_wm.jpg hidden=2 ms=1371
+12-09 14:41:48.411  3913  4039 I Satr    : women 07_farm_wm.jpg hidden=2 ms=1252
+12-09 14:41:49.521  3913  4039 I Satr    : women 08_red_headscarf_w.jpg hidden=3 ms=1071
+12-09 14:41:50.574  3913  4039 I Satr    : women 09_thar_desert_w.jpg hidden=2 ms=1036
+12-09 14:41:50.724  3913  4039 I Satr    : loaded builtin:yolo11n-seg in 85 ms
+12-09 14:41:51.064  3913  4039 I Satr    : loaded builtin:det_500m in 21 ms
+12-09 14:41:51.187  3913  4039 I Satr    : loaded builtin:genderage in 13 ms
+12-09 14:41:51.304  3913  4039 I Satr    : loaded builtin:nudenet320n in 85 ms
+12-09 14:41:52.165  3913  4039 I Satr    : women_strict 01_couple_embracing_wm.jpg hidden=3 ms=1534
+12-09 14:41:53.391  3913  4039 I Satr    : women_strict 02_camper_van_wm.jpg hidden=1 ms=1208
+12-09 14:41:54.846  3913  4039 I Satr    : women_strict 03_classic_car_wm.jpg hidden=2 ms=1437
+12-09 14:41:55.720  3109  3594 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-09 14:41:55.720  3109  3594 W libc    : Access denied finding property "service.adb.tls.port"
+12-09 14:41:56.387  3913  4039 I Satr    : women_strict 04_embrace_wm.jpg hidden=3 ms=1508
+12-09 14:41:57.814  3913  4039 I Satr    : women_strict 05_selfie_bed_wm.jpg hidden=3 ms=1410
+12-09 14:41:58.782  1212  5797 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:41:58.870  1212  1234 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:41:58.904  1212  1234 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:41:58.914  1212  1233 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:41:58.922  1212  1233 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:41:58.957  1212  5797 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:41:58.961  1212  5797 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:41:58.995  1212  1233 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:41:59.006  1212  1234 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:41:59.015  1212  1234 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:41:59.035  1212  1234 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:41:59.049  1212  1234 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:41:59.091  3913  4039 I Satr    : women_strict 06_senior_laptop_wm.jpg hidden=2 ms=1240
+12-09 14:41:59.598  1212  1233 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:41:59.623  1212  1233 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:41:59.623  1212  1233 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:41:59.680  1212  1233 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:00.318  3913  4039 I Satr    : women_strict 07_farm_wm.jpg hidden=2 ms=1187
+12-09 14:42:01.640  3913  4039 I Satr    : women_strict 08_red_headscarf_w.jpg hidden=3 ms=1284
+12-09 14:42:02.572  3913  4039 I Satr    : women_strict 09_thar_desert_w.jpg hidden=3 ms=915
+12-09 14:42:02.699  3913  4039 I Satr    : loaded builtin:yolo11n-seg in 75 ms
+12-09 14:42:02.933  3913  4039 I Satr    : loaded builtin:det_500m in 13 ms
+12-09 14:42:03.041  3913  4039 I Satr    : loaded builtin:genderage in 9 ms
+12-09 14:42:03.597  3109  3694 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-09 14:42:03.606  3109  3694 W libc    : Access denied finding property "service.adb.tls.port"
+12-09 14:42:03.692  4941  5048 W libc    : Access denied finding property "ro.hardware.chipname"
+12-09 14:42:03.819  3913  4039 I Satr    : men 01_couple_embracing_wm.jpg hidden=2 ms=1190
+12-09 14:42:04.168  3109  3694 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-09 14:42:04.173  3109  3694 W libc    : Access denied finding property "service.adb.tls.port"
+12-09 14:42:05.185  3913  4039 I Satr    : men 02_camper_van_wm.jpg hidden=1 ms=1343
+12-09 14:42:06.178  3913  4039 I Satr    : men 03_classic_car_wm.jpg hidden=2 ms=975
+12-09 14:42:07.066  3913  4039 I Satr    : men 04_embrace_wm.jpg hidden=4 ms=853
+12-09 14:42:07.917  3913  4039 I Satr    : men 05_selfie_bed_wm.jpg hidden=0 ms=834
+12-09 14:42:08.808  3913  4039 I Satr    : men 06_senior_laptop_wm.jpg hidden=2 ms=857
+12-09 14:42:09.108  1212  1230 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:09.112  1212  1230 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:09.113  1212  1230 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:09.125  1212  5796 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:09.134  1212  5796 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:09.136  1212  5796 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:09.145  1212  1230 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:09.150  1212  1230 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:09.164  1212  1230 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:09.229  1212  5796 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:09.251  1212  5796 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:09.849  3913  4039 I Satr    : men 07_farm_wm.jpg hidden=2 ms=1005
+12-09 14:42:09.854  1212  5796 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:09.869  1212  5796 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:10.940  3913  4039 I Satr    : men 08_red_headscarf_w.jpg hidden=3 ms=1059
+12-09 14:42:11.860  3913  4039 I Satr    : men 09_thar_desert_w.jpg hidden=0 ms=880
+12-09 14:42:11.934  3913  4039 I Satr    : loaded builtin:det_500m in 28 ms
+12-09 14:42:12.046  3913  4039 I Satr    : loaded builtin:genderage in 13 ms
+12-09 14:42:12.067  3913  4039 I Satr    : label 01_couple_embracing_wm.jpg: 2 faces 1.00, 0.39
+12-09 14:42:12.185  3913  4039 I Satr    : label 02_camper_van_wm.jpg: 2 faces 1.00, 0.00
+12-09 14:42:12.290  3913  4039 I Satr    : label 03_classic_car_wm.jpg: 2 faces 0.00, 0.64
+12-09 14:42:12.423  3913  4039 I Satr    : label 04_embrace_wm.jpg: 2 faces 0.99, 0.00
+12-09 14:42:12.537  3913  4039 I Satr    : label 05_selfie_bed_wm.jpg: 2 faces 0.68, 0.00
+12-09 14:42:12.658  3913  4039 I Satr    : label 06_senior_laptop_wm.jpg: 2 faces 1.00, 0.01
+12-09 14:42:12.794  3913  4039 I Satr    : label 07_farm_wm.jpg: 2 faces 0.01, 0.61
+12-09 14:42:12.915  3913  4039 I Satr    : label 08_red_headscarf_w.jpg: 1 faces 0.87
+12-09 14:42:13.032  3913  4039 I Satr    : label 09_thar_desert_w.jpg: 1 faces 0.98
+12-09 14:42:13.038  3913  4039 I Satr    : dataset women=9 men=7
+12-09 14:42:13.064  3913  4039 I Satr    : zip: 16 crops, 18 entries
+12-09 14:42:13.098  3913  4039 I Satr    : wrong slot refused: لم يُقبل النموذج: يُتوقَّع 9 مخرجات (SCRFD) (خانة «كشف الوجوه»)
+12-09 14:42:13.201  3913  4039 I Satr    : loaded builtin:yolo11n-seg in 69 ms
+12-09 14:42:13.449  3913  4039 I Satr    : loaded builtin:det_500m in 19 ms
+12-09 14:42:13.548  3913  4039 I Satr    : loaded user:91b85b8b-4fe7-4c3e-8bce-d6077feca53e in 13 ms
+12-09 14:42:13.648  3913  4039 I Satr    : loaded builtin:nudenet320n in 71 ms
+12-09 14:42:14.423  3913  4039 I Satr    : models: {person=builtin:yolo11n-seg, face=builtin:det_500m, gender=builtin:genderage, nudity=builtin:nudenet320n}
+12-09 14:42:14.452  3913  4039 I Satr    : import/select/delete OK
+12-09 14:42:15.420  1212  1234 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:15.423  1212  1230 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:15.433  1212  1234 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:15.433  1212  1234 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:15.434  1212  1230 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:15.442  1212  1230 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:15.453  1212  1234 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:15.458  1212  1234 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:15.484  1212  1234 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:15.556  1212  1230 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:15.617  1212  1230 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:15.814  6528  6528 I Satr    : accessibility overlay attached
+12-09 14:42:16.346  1212  1230 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:16.370  1212  1230 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:17.458  1212  5799 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:17.461  1212  5799 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:17.463  1212  1230 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:17.464  1212  5799 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:17.467  1212  1230 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:17.469  1212  1230 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:17.483  1212  5799 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:17.492  1212  5799 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:17.507  1212  5799 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:17.524  1212  1230 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:17.561  1212  1230 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:18.183  1212  1230 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:18.200  1212  1230 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-09 14:42:21.882  6528  6734 I Satr    : loaded builtin:yolo11n-seg in 229 ms
+12-09 14:42:22.050  6528  6734 I Satr    : loaded builtin:det_500m in 14 ms
+12-09 14:42:22.215  6528  6734 I Satr    : loaded builtin:genderage in 12 ms
+12-09 14:42:22.455  6528  6734 I Satr    : loaded builtin:nudenet320n in 67 ms
+12-09 14:42:22.642  6528  6733 I Satr    : capturing 720x1600
+12-09 14:42:26.013  6528  6528 I Satr    : accessibility overlay attached
+12-09 14:42:29.997  6528  6528 I Satr    : accessibility overlay attached
+12-09 14:42:33.950  6528  6528 I Satr    : accessibility overlay attached
+12-09 14:42:37.902  6528  6528 I Satr    : accessibility overlay attached
+12-09 14:42:41.517  3109  3614 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-09 14:42:41.517  3109  3614 W libc    : Access denied finding property "service.adb.tls.port"
+12-09 14:42:41.876  6528  6528 I Satr    : accessibility overlay attached
+12-09 14:42:54.639  4941  6917 W libc    : Access denied finding property "ro.hardware.chipname"
+12-09 14:42:55.019  3109  6915 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-09 14:42:55.019  3109  6915 W libc    : Access denied finding property "service.adb.tls.port"
+12-09 14:43:00.941  6528  6528 I Satr    : accessibility overlay attached
+12-09 14:43:10.954  6528  6734 D Satr    : frame 720x1600 targets=3 ms=6030
+12-09 14:43:19.042  6528  6734 D Satr    : frame 720x1600 targets=1 ms=4945
+12-09 14:43:26.839  6528  6734 D Satr    : frame 720x1600 targets=3 ms=5165
+12-09 14:43:34.998  6528  6734 D Satr    : frame 720x1600 targets=2 ms=5551
+12-09 14:43:43.982  6528  6734 D Satr    : frame 720x1600 targets=3 ms=6120
+12-09 14:43:51.461  6528  6528 I Satr    : accessibility overlay attached
+12-09 14:43:52.884  6528  6734 D Satr    : frame 720x1600 targets=3 ms=5739
+12-09 14:43:55.044  3109  3139 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-09 14:43:55.044  3109  3139 W libc    : Access denied finding property "service.adb.tls.port"
+12-09 14:43:56.988  3109  7196 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-09 14:43:56.988  3109  7196 W libc    : Access denied finding property "service.adb.tls.port"
+12-09 14:44:36.435  6528  6528 I Satr    : accessibility overlay attached
+12-09 14:45:21.330  6528  6528 I Satr    : accessibility overlay attached
+12-09 14:46:02.654  6528  6528 I Satr    : accessibility overlay attached
+12-09 14:46:22.506  3109  3694 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-09 14:46:22.507  3109  3694 W libc    : Access denied finding property "service.adb.tls.port"
+12-09 14:46:44.969  6528  6528 I Satr    : accessibility overlay attached
+12-09 14:47:31.383  8597  8617 I Satr    : tuned model imported: مدرَّب على صور الاختبار — دُرّب على 9 امرأة و7 رجل · دقة الاختبار قبل 100٪ وبعد 100٪ على 3 وجه
+12-09 14:47:31.463  8597  8617 I Satr    : loaded builtin:yolo11n-seg in 53 ms
+12-09 14:47:31.689  8597  8617 I Satr    : loaded builtin:det_500m in 14 ms
+12-09 14:47:31.774  8597  8617 I Satr    : loaded builtin:genderage in 9 ms
+12-09 14:47:31.851  8597  8617 I Satr    : loaded builtin:nudenet320n in 55 ms
+12-09 14:47:38.228  8597  8617 I Satr    : loaded builtin:yolo11n-seg in 57 ms
+12-09 14:47:38.411  8597  8617 I Satr    : loaded builtin:det_500m in 15 ms
+12-09 14:47:38.489  8597  8617 I Satr    : loaded user:60898cec-9a26-418b-a9ac-f08c0af16293 in 5 ms
+12-09 14:47:38.565  8597  8617 I Satr    : loaded builtin:nudenet320n in 52 ms
+12-09 14:47:44.691  8597  8617 I Satr    : hidden 01_couple_embracing_wm.jpg: built-in=2 tuned=2
+12-09 14:47:44.691  8597  8617 I Satr    : hidden 02_camper_van_wm.jpg: built-in=1 tuned=1
+12-09 14:47:44.691  8597  8617 I Satr    : hidden 03_classic_car_wm.jpg: built-in=2 tuned=2
+12-09 14:47:44.691  8597  8617 I Satr    : hidden 04_embrace_wm.jpg: built-in=3 tuned=3
+12-09 14:47:44.691  8597  8617 I Satr    : hidden 05_selfie_bed_wm.jpg: built-in=3 tuned=3
+12-09 14:47:44.691  8597  8617 I Satr    : hidden 06_senior_laptop_wm.jpg: built-in=2 tuned=2
+12-09 14:47:44.691  8597  8617 I Satr    : hidden 07_farm_wm.jpg: built-in=2 tuned=2
+12-09 14:47:44.691  8597  8617 I Satr    : hidden 08_red_headscarf_w.jpg: built-in=3 tuned=3
+12-09 14:47:44.692  8597  8617 I Satr    : hidden 09_thar_desert_w.jpg: built-in=2 tuned=2
+12-09 14:47:56.967  8707  8754 I Satr    : loaded builtin:det_500m in 20 ms
+12-09 14:47:57.292  8707  8754 I Satr    : loaded user:60898cec-9a26-418b-a9ac-f08c0af16293 in 12 ms

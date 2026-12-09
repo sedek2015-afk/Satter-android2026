@@ -1,0 +1,1 @@
+tiled screen 720x1600 hidden=5 ms=4389 tiles=3

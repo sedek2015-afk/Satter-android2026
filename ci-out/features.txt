@@ -1,0 +1,23 @@
+label 01_couple_embracing_wm.jpg: 2 faces 1.00, 0.39
+label 02_camper_van_wm.jpg: 2 faces 1.00, 0.00
+label 03_classic_car_wm.jpg: 2 faces 0.00, 0.64
+label 04_embrace_wm.jpg: 2 faces 0.99, 0.00
+label 05_selfie_bed_wm.jpg: 2 faces 0.68, 0.00
+label 06_senior_laptop_wm.jpg: 2 faces 1.00, 0.01
+label 07_farm_wm.jpg: 2 faces 0.01, 0.61
+label 08_red_headscarf_w.jpg: 1 faces 0.87
+label 09_thar_desert_w.jpg: 1 faces 0.98
+dataset women=9 men=7
+zip: 16 crops, 18 entries
+wrong slot refused: لم يُقبل النموذج: يُتوقَّع 9 مخرجات (SCRFD) (خانة «كشف الوجوه»)
+import/select/delete OK
+tuned model imported: مدرَّب على صور الاختبار — دُرّب على 9 امرأة و7 رجل · دقة الاختبار قبل 100٪ وبعد 100٪ على 3 وجه
+hidden 01_couple_embracing_wm.jpg: built-in=2 tuned=2
+hidden 02_camper_van_wm.jpg: built-in=1 tuned=1
+hidden 03_classic_car_wm.jpg: built-in=2 tuned=2
+hidden 04_embrace_wm.jpg: built-in=3 tuned=3
+hidden 05_selfie_bed_wm.jpg: built-in=3 tuned=3
+hidden 06_senior_laptop_wm.jpg: built-in=2 tuned=2
+hidden 07_farm_wm.jpg: built-in=2 tuned=2
+hidden 08_red_headscarf_w.jpg: built-in=3 tuned=3
+hidden 09_thar_desert_w.jpg: built-in=2 tuned=2
