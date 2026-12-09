@@ -5,6 +5,11 @@ OUT=demo-rec; mkdir -p "$OUT"
 PKG=com.satr.blur
 adb wait-for-device
 adb install -r -g app/build/outputs/apk/debug/app-debug.apk
+# The emulator's home app (Pixel Launcher) ANRs in the background on CI even before Satter runs,
+# and its dialog covers the screen. It isn't needed here: disable it and hide background ANR dialogs.
+adb shell settings put secure anr_show_background 0
+adb shell settings put global hide_error_dialogs 1
+adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher || true
 adb shell run-as $PKG mkdir -p files/samples
 for f in media/*.jpg media/*.mp4; do
   [ -f "$f" ] || continue; b=$(basename "$f")

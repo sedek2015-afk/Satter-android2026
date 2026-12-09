@@ -7,6 +7,11 @@ adb wait-for-device
 adb shell getprop ro.build.version.sdk
 adb shell wm size
 adb install -r -g app/build/outputs/apk/debug/app-debug.apk
+# The emulator's home app (Pixel Launcher) ANRs in the background on CI even before Satter runs,
+# and its dialog covers the screen. It isn't needed here: disable it and hide background ANR dialogs.
+adb shell settings put secure anr_show_background 0
+adb shell settings put global hide_error_dialogs 1
+adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher || true
 adb install -r -g app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 adb logcat -c
 
