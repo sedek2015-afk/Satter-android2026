@@ -191,8 +191,10 @@ class CaptureService : Service() {
         worker.execute {
             val t0 = SystemClock.uptimeMillis()
             try { processFrame(bmp) } catch (t: Throwable) { Log.e(SatrEngine.TAG, "frame failed", t) }
-            lastProcMs = SystemClock.uptimeMillis() - t0
-            finally { bmp.recycle(); handler.post { busy = false; if (pending) schedulePull() } }
+            finally {
+                lastProcMs = SystemClock.uptimeMillis() - t0
+                bmp.recycle(); handler.post { busy = false; if (pending) schedulePull() }
+            }
         }
     }
 
