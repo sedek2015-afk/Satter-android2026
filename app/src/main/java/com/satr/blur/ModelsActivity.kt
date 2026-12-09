@@ -113,7 +113,12 @@ class ModelsActivity : AppCompatActivity() {
         scroll = ScrollView(this).apply { addView(col) }
         setContentView(scroll)
         renderSlots(); renderData()
-        if (intent.getStringExtra("tab") == "data") scroll.post { scroll.scrollTo(0, dataCard.top) }
+        // after the cards are laid out (scrolling earlier lands at 0)
+        if (intent.getStringExtra("tab") == "data") scroll.viewTreeObserver.addOnGlobalLayoutListener(object : android.view.ViewTreeObserver.OnGlobalLayoutListener {
+            override fun onGlobalLayout() {
+                if (dataCard.top > 0) { scroll.viewTreeObserver.removeOnGlobalLayoutListener(this); scroll.scrollTo(0, dataCard.top) }
+            }
+        })
     }
 
     override fun onResume() { super.onResume(); if (::dataBox.isInitialized) { renderData(); renderSlots() } }
@@ -143,8 +148,10 @@ class ModelsActivity : AppCompatActivity() {
                     val info = LinearLayout(this@ModelsActivity).apply { orientation = LinearLayout.VERTICAL }
                     val badge = when { m.builtin -> "مضمّن"; extra -> "للتنزيل"; else -> "مستورد" }
                     info.addView(TextView(this@ModelsActivity).apply { text = "${m.name}   [$badge]"; textSize = 14f; setTypeface(typeface, Typeface.BOLD) })
-                    val when_ = if (m.created > 0) DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(m.created)) + " · " else ""
-                    info.addView(sub(listOf(when_ + "%.1f MB".format(m.sizeMb), ModelStore.describe(m)).filter { it.isNotBlank() }.joinToString(" · ")))
+                    // one fact per line: mixing Latin dates/sizes and Arabic on one line garbles the bidi order
+                    info.addView(sub(listOf(ModelStore.describe(m), "الحجم: %.1f MB".format(m.sizeMb),
+                        if (m.created > 0) "أضيف: " + DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(m.created)) else "")
+                        .filter { it.isNotBlank() }.joinToString("\n")))
                     r.addView(info, LinearLayout.LayoutParams(0, -2, 1f))
                     if (extra) r.addView(smallButton("تنزيل") {
                         // no INTERNET permission in Satter: the browser downloads the file, then import it here

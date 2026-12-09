@@ -143,7 +143,7 @@ object ModelStore {
         val parts = ArrayList<String>()
         j.optJSONObject("samples")?.let { parts.add("دُرّب على ${it.optInt("woman")} امرأة و${it.optInt("man")} رجل") }
         j.optJSONObject("validation")?.let { v ->
-            if (v.has("acc_after")) parts.add("دقة الاختبار: ${(v.optDouble("acc_before") * 100).toInt()}% ← ${(v.optDouble("acc_after") * 100).toInt()}% (${v.optInt("n")} وجه)")
+            if (v.has("acc_after")) parts.add("دقة الاختبار قبل ${(v.optDouble("acc_before") * 100).toInt()}٪ وبعد ${(v.optDouble("acc_after") * 100).toInt()}٪ على ${v.optInt("n")} وجه")
         }
         return parts.joinToString(" · ")
     }
