@@ -69,7 +69,7 @@ object Dataset {
         writeIndex(ctx, out)
     }
 
-    /** satter-dataset/faces/{woman,man}/*.png + samples.json + README.txt */
+    /** satter-dataset/faces/{woman,man}/ (png) + samples.json + README.txt */
     fun export(ctx: Context, os: OutputStream): Int {
         val list = list(ctx)
         ZipOutputStream(os).use { z ->

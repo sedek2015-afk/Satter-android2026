@@ -50,7 +50,7 @@ jobs:
 
       - name: Install the trainer (CPU torch) — trains on the dataset exported inside the emulator
         run: |
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
           pip install -q onnx onnx2torch onnxruntime opencv-python-headless numpy
 
       - name: Enable KVM
