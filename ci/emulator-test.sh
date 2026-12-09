@@ -87,7 +87,8 @@ adb shell am start -n $PKG/.ModelsActivity; sleep 4
 adb exec-out screencap -p > "$OUT/feat_1_models.png"
 adb shell input swipe 540 1700 540 500 600; sleep 1
 adb exec-out screencap -p > "$OUT/feat_1b_models_gender.png"
-adb shell am start -n $PKG/.ModelsActivity --es tab data; sleep 4
+adb shell am force-stop $PKG
+adb shell am start -n $PKG/.ModelsActivity --es tab data; sleep 5
 adb exec-out screencap -p > "$OUT/feat_3_data.png"
 FIRST=$(adb shell run-as $PKG ls files/samples | tr -d '\r' | grep _wm.jpg | head -1)
 adb shell am start -n $PKG/.LabelActivity --esa paths /data/user/0/$PKG/files/samples/$FIRST; sleep 20

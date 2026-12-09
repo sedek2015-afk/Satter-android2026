@@ -121,6 +121,11 @@ class ModelsActivity : AppCompatActivity() {
         })
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (intent.getStringExtra("tab") == "data") scroll.post { scroll.scrollTo(0, dataCard.top) }
+    }
+
     override fun onResume() { super.onResume(); if (::dataBox.isInitialized) { renderData(); renderSlots() } }
 
     // ------------------------------------------------------------------ models
