@@ -79,8 +79,11 @@ class FrameProcessor(private val engine: SatrEngine) {
         for (f in det.faces) {
             val fx = f.box.centerX(); val fy = f.box.centerY()
             val cands = det.persons.filter { !weak(it) && fx in it.box.left..it.box.right && fy >= it.box.top && fy <= it.box.top + it.box.height() * 0.6f }
-            val byMask = cands.map { it to maskAt(it, fx, fy) }.filter { it.second > 0.3f }.maxByOrNull { it.second }?.first
-            val owner = byMask ?: cands.minByOrNull { it.box.width() * it.box.height() }
+            val scored = cands.map { it to maskAt(it, fx, fy) }
+            val byMask = scored.filter { it.second > 0.3f }.maxByOrNull { it.second }?.first
+            // box fallback only if that person's mask reaches the face at all; otherwise the face is "bodiless"
+            // (hidden on its own when the gender confidence is high) instead of deciding for someone else
+            val owner = byMask ?: scored.filter { it.second > 0.1f }.minByOrNull { it.first.box.width() * it.first.box.height() }?.first
             if (owner != null) faceOwner[f] = owner
         }
         // decide each person, then propagate across tile seams (one body split into parts)
