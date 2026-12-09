@@ -200,6 +200,13 @@
             android:layout_marginTop="4dp"
             android:text="🖼️  شاشة تجربة (صور نموذجية)" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/modelsBtn"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🧠  النماذج والتدريب…" />
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

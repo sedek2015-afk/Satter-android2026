@@ -48,6 +48,20 @@ class CaptureService : Service() {
         @Volatile var running = false
         @Volatile var lastMs = 0L
         @Volatile var lastTargets = 0
+        const val EXTRA_FROM_SCREEN = "fromScreen"
+
+        // Recent screen frames (one every ~0.7 s, last ~3 s) for "Satter missed this": when the user taps the
+        // notification action, the newest frames show the notification shade, so the label screen offers
+        // these earlier frames. Kept in memory only; nothing is saved unless the user labels a face.
+        private val recent = ArrayDeque<Pair<Long, Bitmap>>()
+        fun recentFrames(): List<Bitmap> = synchronized(recent) { recent.map { it.second.copy(Bitmap.Config.ARGB_8888, false) } }
+        private fun remember(frame: Bitmap) = synchronized(recent) {
+            val now = SystemClock.uptimeMillis()
+            if (recent.isNotEmpty() && now - recent.last().first < 700) return
+            recent.addLast(now to frame.copy(Bitmap.Config.ARGB_8888, false))
+            while (recent.size > 5) recent.removeFirst().second.recycle()
+        }
+        private fun forget() = synchronized(recent) { recent.forEach { it.second.recycle() }; recent.clear() }
     }
 
     private lateinit var thread: HandlerThread
@@ -104,7 +118,7 @@ class CaptureService : Service() {
         worker.execute {
             val e = SatrEngine(this)
             // load models one by one with a pause in between, so the UI never stalls behind a long load
-            runCatching { listOf("yolo11n-seg", "det_500m", "genderage", "nudenet320n").forEach { e.warmup(listOf(it)); Thread.sleep(150) } }
+            runCatching { listOf("person", "face", "gender", "nudity").forEach { e.warmup(listOf(it)); Thread.sleep(150) } }
                 .onFailure { Log.e(SatrEngine.TAG, "warmup failed", it) }
             engine = e; processor = FrameProcessor(e)
             handler.post { setupDisplay() }
@@ -128,6 +142,9 @@ class CaptureService : Service() {
             .setContentIntent(open)
             .setOngoing(true)
             .addAction(Notification.Action.Builder(null, "إيقاف", stop).build())
+            .addAction(Notification.Action.Builder(null, "📸 لم يُخفِ — أضف للتدريب", PendingIntent.getActivity(this, 3,
+                Intent(this, LabelActivity::class.java).putExtra(EXTRA_FROM_SCREEN, true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)).build())
             .build()
         if (Build.VERSION.SDK_INT >= 29) startForeground(NOTIF_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION)
         else startForeground(NOTIF_ID, n)
@@ -211,9 +228,11 @@ class CaptureService : Service() {
     private fun processFrame(frame: Bitmap) {
         val p = processor ?: return
         val s = settings
-        // Don't hide our own settings screen
-        val own = SatrAccessibilityService.fgPackage == packageName && SatrAccessibilityService.fgClass?.contains("MainActivity") == true
+        // Don't hide our own screens (settings, models, labelling) — the demo screen is processed like any app
+        val fg = SatrAccessibilityService.fgPackage
+        val own = fg == packageName && SatrAccessibilityService.fgClass?.contains("DemoActivity") != true
         if (!s.anyTarget() || own) { deliver(null); p.reset(); return }
+        if (fg != "com.android.systemui") remember(frame)     // not the notification shade
         val now = SystemClock.uptimeMillis()
         if (p.isStatic(frame) && now - lastFull < 4000) return      // nothing moved: keep the current overlay
         lastFull = now
@@ -241,7 +260,7 @@ class CaptureService : Service() {
     }
 
     override fun onDestroy() {
-        running = false; instance = null
+        running = false; instance = null; forget()
         Prefs.sp(this).unregisterOnSharedPreferenceChangeListener(prefListener)
         deliver(null)
         fallbackOverlay?.let { v -> runCatching { (getSystemService(WINDOW_SERVICE) as WindowManager).removeView(v) } }

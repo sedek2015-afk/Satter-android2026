@@ -63,24 +63,44 @@ class SatrEngine(private val ctx: Context) : Closeable {
     private val sessions = HashMap<String, OrtSession>()
     private val filterPaint = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
 
+    /** slot -> model id currently selected in the Models screen (re-read every frame: a cheap prefs read). */
+    @Volatile private var models: Map<String, String> = ModelStore.selected(ctx)
+
+    /** Pick up a model change from the Models screen and free sessions that are no longer used. */
     @Synchronized
-    private fun session(name: String): OrtSession = sessions.getOrPut(name) {
-        val bytes = ctx.assets.open("models/$name.onnx").use { it.readBytes() }
-        val opts = OrtSession.SessionOptions().apply {
-            setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
-            // Default CPU EP (MLAS). XNNPACK crashed natively on SCRFD's dynamic input shape (ORT 1.20).
-            // half the cores: leaves room for the UI / the foreground app (an emulator ANR'd at 4 of 4)
-            setIntraOpNumThreads((Runtime.getRuntime().availableProcessors() / 2).coerceIn(1, 4))
-            // ORT worker threads busy-spin between ops by default (100% CPU even while waiting).
-            // That starved the system UI on the emulator ("System UI isn't responding"). Turn it off.
-            addConfigEntry("session.intra_op.allow_spinning", "0")
-            addConfigEntry("session.inter_op.allow_spinning", "0")
-        }
-        val t0 = System.currentTimeMillis()
-        env.createSession(bytes, opts).also { Log.i(TAG, "loaded $name in ${System.currentTimeMillis() - t0} ms") }
+    fun refreshModels() {
+        val now = ModelStore.selected(ctx)
+        if (now == models) return
+        models = now
+        sessions.keys.filter { it !in now.values }.forEach { sessions.remove(it)?.let { s -> runCatching { s.close() } } }
+        Log.i(TAG, "models: $now")
     }
 
-    fun warmup(names: List<String>) { names.forEach { session(it) } }
+    fun currentModels(): Map<String, String> = models
+
+    @Synchronized
+    private fun session(slot: String): OrtSession {
+        val id = models[slot] ?: ModelStore.DEFAULTS.getValue(slot)
+        return sessions.getOrPut(id) {
+            val bytes = try { ModelStore.bytes(ctx, id) } catch (t: Throwable) {
+                Log.e(TAG, "model $id missing, using built-in", t); ModelStore.bytes(ctx, ModelStore.DEFAULTS.getValue(slot))
+            }
+            val opts = OrtSession.SessionOptions().apply {
+                setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
+                // Default CPU EP (MLAS). XNNPACK crashed natively on SCRFD's dynamic input shape (ORT 1.20).
+                // half the cores: leaves room for the UI / the foreground app (an emulator ANR'd at 4 of 4)
+                setIntraOpNumThreads((Runtime.getRuntime().availableProcessors() / 2).coerceIn(1, 4))
+                // ORT worker threads busy-spin between ops by default (100% CPU even while waiting).
+                // That starved the system UI on the emulator ("System UI isn't responding"). Turn it off.
+                addConfigEntry("session.intra_op.allow_spinning", "0")
+                addConfigEntry("session.inter_op.allow_spinning", "0")
+            }
+            val t0 = System.currentTimeMillis()
+            env.createSession(bytes, opts).also { Log.i(TAG, "loaded $id in ${System.currentTimeMillis() - t0} ms") }
+        }
+    }
+
+    fun warmup(slots: List<String>) { slots.forEach { session(it) } }
 
     // ------------------------------------------------------------------ helpers
     private fun toCHW(bmp: Bitmap, mean: Float, std: Float): FloatBuffer {
@@ -127,7 +147,7 @@ class SatrEngine(private val ctx: Context) : Closeable {
 
     // ------------------------------------------------------------------ YOLO11-seg
     fun runYolo(src: Bitmap, classes: IntArray, conf: Float): List<Obj> {
-        val s = session("yolo11n-seg")
+        val s = session("person")
         val S = inputSize(s, 640)
         val W = src.width.toFloat(); val H = src.height.toFloat()
         val r = min(S / W, S / H); val nw = W * r; val nh = H * r
@@ -176,7 +196,7 @@ class SatrEngine(private val ctx: Context) : Closeable {
 
     // ------------------------------------------------------------------ SCRFD + genderage
     fun runFaces(src: Bitmap, thr: Float): List<Obj> {
-        val s = session("det_500m")
+        val s = session("face")
         val S = 640
         val W = src.width.toFloat(); val H = src.height.toFloat()
         val sc = min(S / W, S / H)
@@ -205,19 +225,12 @@ class SatrEngine(private val ctx: Context) : Closeable {
         }
         val faces = nms(cand, 0.4f, 30)
         if (faces.isEmpty()) return faces
-        val ga = session("genderage")
+        val ga = session("gender")
         val G = 96
         val crop = Bitmap.createBitmap(G, G, Bitmap.Config.ARGB_8888)
         val cc = Canvas(crop)
         for (f in faces) {
-            val cx = f.box.centerX(); val cy = f.box.centerY()
-            val scale = G / (max(f.box.width(), f.box.height()) * 1.5f)
-            val k = f.kps!!
-            // Roll correction: rotate so the eyes are horizontal before estimating gender
-            val ang = Math.toDegrees(atan2((k[1][1] - k[0][1]).toDouble(), (k[1][0] - k[0][0]).toDouble())).toFloat()
-            val m = Matrix().apply {
-                postTranslate(-cx, -cy); postRotate(-ang); postScale(scale, scale); postTranslate(G / 2f, G / 2f)
-            }
+            val m = alignMatrix(f, G)
             // test-time augmentation: the aligned face and its mirror image, averaged
             var pf = 0f
             for (flip in 0..1) {
@@ -237,9 +250,28 @@ class SatrEngine(private val ctx: Context) : Closeable {
         return faces
     }
 
+    /**
+     * Face crop used by the gender model: side 1.5 × the larger box side, centred on the box,
+     * rotated so the eyes are level (roll correction). trainer/satter_align.py does exactly the same.
+     */
+    private fun alignMatrix(f: Obj, G: Int): Matrix {
+        val cx = f.box.centerX(); val cy = f.box.centerY()
+        val scale = G / (max(f.box.width(), f.box.height()) * 1.5f)
+        val k = f.kps!!
+        val ang = Math.toDegrees(atan2((k[1][1] - k[0][1]).toDouble(), (k[1][0] - k[0][0]).toDouble())).toFloat()
+        return Matrix().apply { postTranslate(-cx, -cy); postRotate(-ang); postScale(scale, scale); postTranslate(G / 2f, G / 2f) }
+    }
+
+    /** Faces + their aligned 96×96 crops (what the gender model sees) — for the labelling screen. */
+    fun faceCrops(src: Bitmap, thr: Float = 0.5f): List<Pair<Obj, Bitmap>> = runFaces(src, thr).map { f ->
+        val b = Bitmap.createBitmap(96, 96, Bitmap.Config.ARGB_8888)
+        Canvas(b).apply { drawColor(Color.BLACK); drawBitmap(src, alignMatrix(f, 96), filterPaint) }
+        f to b
+    }
+
     // ------------------------------------------------------------------ NudeNet
     fun runNude(src: Bitmap, labels: Set<String>, thr: Float): List<Obj> {
-        val s = session("nudenet320n")
+        val s = session("nudity")
         val S = inputSize(s, 320)
         val W = src.width.toFloat(); val H = src.height.toFloat(); val M = max(W, H)
         val inp = Bitmap.createBitmap(S, S, Bitmap.Config.ARGB_8888)
@@ -306,6 +338,7 @@ class SatrEngine(private val ctx: Context) : Closeable {
     }
 
     fun detect(src: Bitmap, s: Prefs.Settings): Detections {
+        refreshModels()
         val p = s.params()
         val wantGender = s.women || s.men
         val wantBodies = wantGender && s.mode != "face"

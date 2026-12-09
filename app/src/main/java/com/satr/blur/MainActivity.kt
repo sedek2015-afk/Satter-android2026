@@ -116,6 +116,7 @@ class MainActivity : AppCompatActivity() {
             } else start()
         }
         findViewById<MaterialButton>(R.id.demoBtn).setOnClickListener { startActivity(Intent(this, DemoActivity::class.java)) }
+        findViewById<MaterialButton>(R.id.modelsBtn).setOnClickListener { startActivity(Intent(this, ModelsActivity::class.java)) }
     }
 
     private fun strictText(v: Int) {

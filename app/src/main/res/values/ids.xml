@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="labelSave" type="id" />
+    <item name="labelSkip" type="id" />
+    <item name="importBtn" type="id" />
+    <item name="exportBtn" type="id" />
+</resources>

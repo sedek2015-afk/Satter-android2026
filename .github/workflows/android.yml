@@ -15,6 +15,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Free disk space (the emulator needs ~8 GB)
         run: |
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost /opt/hostedtoolcache/CodeQL \
@@ -43,6 +47,11 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           python3 tests/fetch_media.py media
+
+      - name: Install the trainer (CPU torch) — trains on the dataset exported inside the emulator
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q onnx onnx2torch onnxruntime opencv-python-headless numpy
 
       - name: Enable KVM
         run: |
@@ -82,3 +91,16 @@ jobs:
           git add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "CI results for ${{ github.sha }} (run ${{ github.run_id }})"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-results
+
+      - name: Update README feature screenshots (internet media only)
+        if: success()
+        run: |
+          mkdir -p docs/features
+          cp ci-out/feat_1b_models_gender.png docs/features/models.png
+          cp ci-out/feat_2_label.png docs/features/label.png
+          cp ci-out/feat_3_data.png docs/features/data.png
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          git add docs/features
+          git commit -m "Feature screenshots [skip ci]" || exit 0
+          git pull --rebase origin main && git push origin HEAD:main
+

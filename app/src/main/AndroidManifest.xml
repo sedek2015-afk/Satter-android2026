@@ -26,6 +26,26 @@
 
         <activity android:name=".DemoActivity" android:exported="true" android:label="ستر — تجربة" />
 
+        <activity android:name=".ModelsActivity" android:exported="true" android:label="ستر — النماذج والتدريب" />
+
+        <!-- "Share → Satter" from the gallery or any app adds the photo to the training data -->
+        <activity
+            android:name=".LabelActivity"
+            android:exported="true"
+            android:label="ستر — أضف للتدريب"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+
         <service
             android:name=".CaptureService"
             android:exported="false"
