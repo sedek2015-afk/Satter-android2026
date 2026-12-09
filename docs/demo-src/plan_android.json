@@ -1,0 +1,12 @@
+{"size": [1280, 720], "out": "docs/demo/satter-android-demo", "items": [
+ {"still": "docs/demo-src/cards/android_title.png", "dur": 5},
+ {"panel": "docs/demo-src/cards/android_step01.png", "video": "demo-rec/s1.mp4", "start": 0.5, "end": 12.5, "speed": 1.0, "screen": [120, 30, 297, 660]},
+ {"panel": "docs/demo-src/cards/android_step02.png", "video": "demo-rec/s2.mp4", "start": 0.5, "end": 10.5, "speed": 1.0, "screen": [120, 30, 297, 660]},
+ {"panel": "docs/demo-src/cards/android_step03.png", "video": "demo-rec/s3.mp4", "start": 0.5, "end": 13.5, "speed": 1.0, "screen": [120, 30, 297, 660]},
+ {"panel": "docs/demo-src/cards/android_step04.png", "video": "demo-rec/s4.mp4", "start": 0.5, "end": 9.5, "speed": 1.0, "screen": [120, 30, 297, 660]},
+ {"panel": "docs/demo-src/cards/android_step05.png", "video": "demo-rec/s5.mp4", "start": 0.5, "end": 13.5, "speed": 1.0, "screen": [120, 30, 297, 660]},
+ {"panel": "docs/demo-src/cards/android_step06.png", "video": "demo-rec/s6.mp4", "start": 0.5, "end": 69.5, "speed": 3.0, "screen": [120, 30, 297, 660]},
+ {"panel": "docs/demo-src/cards/android_step07.png", "video": "demo-rec/s7.mp4", "start": 0.5, "end": 59.5, "speed": 3.0, "screen": [120, 30, 297, 660]},
+ {"panel": "docs/demo-src/cards/android_step08.png", "video": "demo-rec/s8.mp4", "start": 0.5, "end": 59.5, "speed": 3.0, "screen": [120, 30, 297, 660]},
+ {"still": "docs/demo-src/cards/android_end.png", "dur": 5}
+]}
