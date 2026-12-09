@@ -108,8 +108,13 @@ class FrameProcessor(private val engine: SatrEngine) {
         // its faceless parts then become targets too — this covers the half of a person cut off by a tile seam.
         for (b in det.bodies) {
             val old = if (sticky) matchOld(b.box, Kind.BODY) else null
-            val hasTargetPart = det.persons.any { decided[it] == true && containment(it.box, b.box) > 0.6f }
-            if (weak(b) && old == null) continue
+            if (weak(b)) continue
+            // the targeted part must look like a piece of this body (a person cut by a seam: same width, about
+            // half the height) — not a small person inside a big box that spans two photos on the screen
+            val hasTargetPart = det.persons.any {
+                decided[it] == true && containment(it.box, b.box) > 0.6f &&
+                    it.box.width() >= 0.6f * b.box.width() && it.box.width() * it.box.height() >= b.box.width() * b.box.height() / 3f
+            }
             if (!hasTargetPart && old == null) continue
             if (old != null) matchedOld.add(old)
             for (pr in faceless) if (containment(pr.box, b.box) > 0.6f) decided[pr] = true
