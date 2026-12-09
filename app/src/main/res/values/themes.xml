@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Satr" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/satr_primary</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">@color/satr_secondary</item>
+        <item name="colorPrimaryContainer">#C9F5E4</item>
+        <item name="colorOnPrimaryContainer">#00382A</item>
+        <item name="colorSecondaryContainer">#C9F5E4</item>
+        <item name="colorOnSecondaryContainer">#00382A</item>
+    </style>
+    <style name="SatrCard" parent="Widget.Material3.CardView.Elevated">
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="cardCornerRadius">18dp</item>
+    </style>
+    <style name="SatrTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:layout_marginBottom">6dp</item>
+    </style>
+    <style name="SatrSub">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:alpha">0.75</item>
+        <item name="android:layout_marginTop">6dp</item>
+    </style>
+    <style name="SatrChip" parent="Widget.Material3.Chip.Filter">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:checkable">true</item>
+    </style>
+    <style name="SatrSeg" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+    </style>
+</resources>

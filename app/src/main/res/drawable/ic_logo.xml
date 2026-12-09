@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
+    <path android:fillColor="#0B1220" android:pathData="M10,0h28a10,10 0,0 1,10 10v28a10,10 0,0 1,-10 10h-28a10,10 0,0 1,-10 -10v-28a10,10 0,0 1,10 -10z"/>
+    <path android:pathData="M24,6l14,5v11c0,9 -6,16 -14,19C16,38 10,31 10,22V11z">
+        <aapt:attr xmlns:aapt="http://schemas.android.com/aapt" name="android:fillColor">
+            <gradient android:type="linear" android:startX="10" android:startY="6" android:endX="38" android:endY="41"
+                android:startColor="#34D399" android:endColor="#0EA5E9"/>
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#E60B1220" android:pathData="M15,23c2.5,-4 5.7,-6 9,-6s6.5,2 9,6c-2.5,4 -5.7,6 -9,6s-6.5,-2 -9,-6z"/>
+    <path android:fillColor="#A7F3D0" android:pathData="M24,23m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0"/>
+    <path android:strokeColor="#0B1220" android:strokeWidth="2.6" android:strokeLineCap="round" android:pathData="M14,31L34,15"/>
+</vector>

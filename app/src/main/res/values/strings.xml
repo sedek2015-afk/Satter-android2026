@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ستر</string>
+    <string name="acc_label">ستر — طبقة الإخفاء</string>
+    <string name="acc_desc">يرسم طبقة البلور فوق التطبيقات الأخرى. لا يقرأ ستر محتوى الشاشة عبر هذه الخدمة؛ التحليل يتم من لقطة الشاشة التي توافق عليها، وعلى جهازك فقط.</string>
+</resources>

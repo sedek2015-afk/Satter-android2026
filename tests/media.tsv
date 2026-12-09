@@ -1,0 +1,13 @@
+# Test media fetched from Wikimedia Commons at CI time (not stored in this repo).
+# kind	local name	Commons file name
+image	01_couple_embracing.jpg	YoungCoupleEmbracing-20070508.jpg
+image	02_camper_van.jpg	A man and woman laugh together inside a camper van.jpg
+image	03_classic_car.jpg	A man and woman share a lighthearted moment while sitting on a classic car.jpg
+image	04_embrace.jpg	A woman smiles while embracing a man in a relaxed posture.jpg
+image	05_selfie_bed.jpg	Attractive young couple taking selfie portrait with smart mobile on the bed.jpg
+image	06_senior_laptop.jpg	Beautiful senior couple working on laptop in the garden.jpg
+image	07_farm.jpg	A man and woman enjoy their time on a farm, engaging with a friendly goat.jpg
+image	08_red_headscarf.jpg	Veiled in Red.jpg
+image	09_thar_desert.jpg	Young muslim woman in the Thar desert near Jaisalmer, India.jpg
+video	v1_beach_stroll.mp4	Stroll on Beach Ave.webm
+video	v2_shibuya.mp4	Shibuya Crossing, Tokyo, Japan (video).webm
