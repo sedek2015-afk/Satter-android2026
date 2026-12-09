@@ -73,11 +73,14 @@ class FrameProcessor(private val engine: SatrEngine) {
             tracks.filter { it.kind == kind && it !in matchedOld && iou(it.box, box) > 0.3f }.maxByOrNull { iou(it.box, box) }
 
         // --- persons: associate faces (upper half of the box, smallest box wins)
+        // A face belongs to the person whose segmentation mask covers the face centre — not merely the box:
+        // in a hug the woman's head lies inside the man's box, and box-only matching gave her decision to him.
         val faceOwner = HashMap<Obj, Obj>()
         for (f in det.faces) {
             val fx = f.box.centerX(); val fy = f.box.centerY()
-            val owner = det.persons.filter { !weak(it) && fx in it.box.left..it.box.right && fy >= it.box.top && fy <= it.box.top + it.box.height() * 0.5f }
-                .minByOrNull { it.box.width() * it.box.height() }
+            val cands = det.persons.filter { !weak(it) && fx in it.box.left..it.box.right && fy >= it.box.top && fy <= it.box.top + it.box.height() * 0.6f }
+            val byMask = cands.map { it to maskAt(it, fx, fy) }.filter { it.second > 0.3f }.maxByOrNull { it.second }?.first
+            val owner = byMask ?: cands.minByOrNull { it.box.width() * it.box.height() }
             if (owner != null) faceOwner[f] = owner
         }
         // decide each person, then propagate across tile seams (one body split into parts)
@@ -254,6 +257,16 @@ class FrameProcessor(private val engine: SatrEngine) {
             sum += abs(snap[i] - g[i]); n++
         }
         return if (n < 8) null else sum.toFloat() / n
+    }
+
+    /** Value of a person's segmentation mask at a frame-space point (0 if outside). */
+    private fun maskAt(o: Obj, x: Float, y: Float): Float {
+        val m = o.mask ?: return 0f; val lb = o.lb ?: return 0f
+        val t = o.tile
+        val lx = (x - (t?.left ?: 0)) * lb.r + lb.dx; val ly = (y - (t?.top ?: 0)) * lb.r + lb.dy
+        val st = lb.size.toFloat() / lb.proto
+        val px = (lx / st).toInt(); val py = (ly / st).toInt()
+        return if (px in 0 until lb.proto && py in 0 until lb.proto) m[py * lb.proto + px] else 0f
     }
 
     /** Fraction of box a that lies inside box b. */
